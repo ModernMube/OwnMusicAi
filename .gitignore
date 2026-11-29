@@ -10,6 +10,7 @@ Thumbs.db
 # .NET
 bin/
 obj/
+dist/
 *.nupkg
 
 # Rust
@@ -37,3 +38,4 @@ reference/
 *.latents.f32
 *.state.json
 *.wav
+*.swift

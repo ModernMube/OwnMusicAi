@@ -35,6 +35,32 @@
     <key>NSHighResolutionCapable</key>
     <true/>
 
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.music</string>
+
+    <!-- TCC prompt texts: the output folder and the model folder can be anywhere the user picks -->
+    <key>NSDocumentsFolderUsageDescription</key>
+    <string>OwnMusicAI saves your songs and reads models from the folders you choose.</string>
+
+    <key>NSDesktopFolderUsageDescription</key>
+    <string>OwnMusicAI saves your songs and reads models from the folders you choose.</string>
+
+    <key>NSDownloadsFolderUsageDescription</key>
+    <string>OwnMusicAI saves your songs and reads models from the folders you choose.</string>
+
+    <key>NSRemovableVolumesUsageDescription</key>
+    <string>OwnMusicAI can keep its models and songs on an external drive.</string>
+
+    <key>NSNetworkVolumesUsageDescription</key>
+    <string>OwnMusicAI can keep its models and songs on a network drive.</string>
+
+    <!-- input is off, but an audio backend touching a capture device without this string gets the app killed -->
+    <key>NSMicrophoneUsageDescription</key>
+    <string>OwnMusicAI only plays audio, it never records from the microphone.</string>
+
     <key>NSHumanReadableCopyright</key>
     <string>© 2026 ModernMube</string>
 
