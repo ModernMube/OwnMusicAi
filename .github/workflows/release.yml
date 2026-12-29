@@ -1,6 +1,6 @@
 name: Build & Package
 
-# Packaging only makes sense for a release, so a push to master doesn't start it.
+# Packaging only makes sense for a release, so a push to main doesn't start it.
 # workflow_dispatch is there for a trial run without a tag.
 # The Rust engines are not built here: publish takes the binaries build-native.yml committed under runtimes/,
 # so tag a commit only after that workflow pushed its "update native engine binaries" commit.
