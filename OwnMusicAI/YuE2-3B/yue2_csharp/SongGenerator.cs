@@ -109,6 +109,7 @@ internal sealed class SongGenerator
             if (_result.Abc == null)
                 throw new InvalidOperationException($"SheetSage2 could not build an ABC score: {_result.AbcError}");
             File.WriteAllText(_stem + ".source.abc", _result.Abc);
+            if (_result.Midi != null) File.WriteAllBytes(_stem + ".source.mid", _result.Midi);
             Console.WriteLine($"  {_result.Events.Count} events, {_result.AbcMeasures} measures in {_clock.Elapsed.TotalSeconds:F1}s -> {_stem}.source.abc");
             return _result.Abc;
         }

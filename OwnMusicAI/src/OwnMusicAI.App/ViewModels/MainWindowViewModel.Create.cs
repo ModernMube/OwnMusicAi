@@ -156,6 +156,7 @@ public partial class MainWindowViewModel
     [ObservableProperty] private string? _analysisProblem;
 
     CancellationTokenSource? _analyzeCts;
+    byte[]? _analysisMidi;
 
     public bool HasReference => ReferencePath != null;
     public string ReferenceName => ReferencePath == null ? "No reference song" : Path.GetFileName(ReferencePath);
@@ -257,6 +258,7 @@ public partial class MainWindowViewModel
     void _showAnalysis(ReferenceAnalysis a, bool melody)
     {
         HasAnalysis = true;
+        _analysisMidi = a.Midi;
         KeyText = a.Key?.Replace(":", " ") ?? "–";
         TempoText = a.Bpm is double bpm ? $"{bpm:F0} BPM" : "–";
         MeterText = a.Meter ?? "–";
@@ -287,6 +289,7 @@ public partial class MainWindowViewModel
     void _clearAnalysis()
     {
         HasAnalysis = false;
+        _analysisMidi = null;
         AnalysisStage = "";
         AnalysisProgress = 0;
         KeyText = TempoText = MeterText = MeasuresText = "–";
@@ -440,6 +443,7 @@ public partial class MainWindowViewModel
             r.ReferenceAudio = ReferencePath;
             //Empty box = the queue transcribes it right before the song
             r.Abc = string.IsNullOrWhiteSpace(AbcText) ? null : AbcText;
+            if (r.Abc != null) r.ScoreMidi = _analysisMidi;
         }
         else if (IsScoreCustom)
         {
@@ -501,6 +505,7 @@ public partial class MainWindowViewModel
         {
             _ = SetReferenceAsync(r.ReferenceAudio);
             AbcText = r.Abc ?? "";
+            _analysisMidi = r.ScoreMidi;
             IsScoreFromReference = true;
         }
         else if (r.Abc != null) { AbcText = r.Abc; IsScoreCustom = true; }

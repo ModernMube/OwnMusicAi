@@ -186,6 +186,7 @@ public sealed class SongPipeline : IDisposable
             _abc = _tokenizer.Encode(r.Abc);
             _state.Abc = r.Abc;
             File.WriteAllText(stem + ".source.abc", r.Abc);
+            if (r.ScoreMidi != null) File.WriteAllBytes(stem + ".source.mid", r.ScoreMidi);
         }
         else
         {

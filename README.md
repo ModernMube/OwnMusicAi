@@ -397,6 +397,7 @@ Every song is a folder under the song folder (`~/Music/OwnMusicLocal` by default
 ├─ job.json            the recipe (SongRequest) + status, error, duration
 ├─ lyrics.txt          the lyrics as submitted
 ├─ song.abc            the score YuE2 planned (or song.source.abc when it was given)
+├─ song.source.mid     covers only: SheetSage2's MIDI of the reference, next to song.source.abc
 ├─ song.state.json     prompt tokens, score, music tokens – resume point
 ├─ song.latents.f32    acoustic latents – resume point
 └─ song.wav            the finished song

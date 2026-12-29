@@ -37,6 +37,9 @@ public sealed class SongRequest
     /// <summary>Fixed ABC score (reference song or hand edited). Null lets YuE2 plan its own.</summary>
     public string? Abc { get; set; }
 
+    /// <summary>SheetSage2's MIDI of the reference, ends up as song.source.mid.</summary>
+    public byte[]? ScoreMidi { get; set; }
+
     /// <summary>The recording the score came from - only kept for the library card.</summary>
     public string? ReferenceAudio { get; set; }
 

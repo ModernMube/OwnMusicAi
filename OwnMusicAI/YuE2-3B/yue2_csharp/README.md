@@ -12,7 +12,7 @@ The C# side handles:
 
 The Rust engine only does the AR step, the NAR velocity and the VAE decoding (`Yue2Engine.cs`, `Native.cs`).
 
-With `--abc-audio` the score is not generated but transcribed from a recording by the [SheetSage2](../../SheetSage2/sheetsage2_csharp) engine (without chords under `--cot melody`, with chord symbols under `--cot full`). The transcribed score is also saved to `<name>.source.abc`.
+With `--abc-audio` the score is not generated but transcribed from a recording by the [SheetSage2](../../SheetSage2/sheetsage2_csharp) engine (without chords under `--cot melody`, with chord symbols under `--cot full`). The transcribed score is also saved to `<name>.source.abc`, and its MIDI playback (melody, plus chords under `--cot full`, with the recording's timing) to `<name>.source.mid`.
 
 ## Prerequisites
 

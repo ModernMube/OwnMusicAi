@@ -29,7 +29,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.ML.Tokenizers" Version="2.0.0" />
-    <PackageReference Include="OwnAudioSharp" Version="4.0.8" />
+    <PackageReference Include="OwnAudioSharp" Version="4.0.13" />
   </ItemGroup>
 
   <PropertyGroup>

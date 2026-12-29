@@ -11,9 +11,9 @@
 
   <!-- decoding + resampling (Symphonia/rubato inside the OwnAudio Rust engine) and SMF writing -->
   <ItemGroup>
-    <PackageReference Include="OwnAudioSharp.Basic" Version="4.0.8" />
+    <PackageReference Include="OwnAudioSharp.Basic" Version="4.0.13" />
     <!-- Basic has no MIDI in it, the SMF writer comes from here -->
-    <PackageReference Include="OwnAudioSharp.Midi" Version="4.0.8" />
+    <PackageReference Include="OwnAudioSharp.Midi" Version="4.0.13" />
   </ItemGroup>
 
   <!-- the Rust engine: local cargo build or the CI-built runtimes/ -->

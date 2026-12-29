@@ -62,6 +62,7 @@ public partial class MainWindowViewModel
             {
                 var a = await _pipeline.AnalyzeAsync(r.ReferenceAudio, r.Mode == ScoreMode.Melody, null, _progress, ct);
                 r.Abc = a.Abc ?? throw new InvalidOperationException($"SheetSage2 could not build a score: {a.AbcError}");
+                r.ScoreMidi = a.Midi;
                 SongLibrary.Save(item.Folder, _job);
             }
 

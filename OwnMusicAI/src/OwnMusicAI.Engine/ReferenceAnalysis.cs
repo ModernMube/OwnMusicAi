@@ -13,6 +13,8 @@ public sealed class ReferenceAnalysis
 {
     public string? Abc { get; init; }
     public string? AbcError { get; init; }
+    /// <summary>transcription.mid, real timing of the recording.</summary>
+    public byte[]? Midi { get; init; }
     public int Measures { get; init; }
     public double DurationSeconds { get; init; }
     public string? Key { get; init; }
@@ -46,6 +48,7 @@ public sealed class ReferenceAnalysis
         {
             Abc = r.Abc,
             AbcError = r.AbcError,
+            Midi = r.Midi,
             Measures = r.AbcMeasures,
             DurationSeconds = r.DurationSeconds,
             Key = _key,
