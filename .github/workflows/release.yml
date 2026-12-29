@@ -38,10 +38,10 @@ jobs:
     name: Build ${{ matrix.target }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup .NET 10
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '10.0.x'
 
@@ -114,7 +114,7 @@ jobs:
       # ── Upload ───────────────────────────────────────────
       # the zip is compressed already, compression-level 0 skips a second pass
       - name: Upload artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ${{ env.APP_NAME }}-${{ matrix.target }}
           path: ${{ env.APP_NAME }}-${{ matrix.target }}.zip
@@ -124,6 +124,6 @@ jobs:
       # on a tag it goes next to the release, that doesn't eat the Actions storage quota
       - name: Attach to release
         if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: ${{ env.APP_NAME }}-${{ matrix.target }}.zip
